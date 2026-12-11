@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Secrets and local config: never commit these.
+.env
+*.env
+!*.env.example
+dev.env
+*.local.env
+
+# Local databases and volumes
+db/
+
+# Tests and coverage
+.pytest_cache/
+.coverage
+coverage.xml
+junit-*.xml
+htmlcov/
+cov_annotate/
+
+# Tooling caches
+.mypy_cache/
+.ruff_cache/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

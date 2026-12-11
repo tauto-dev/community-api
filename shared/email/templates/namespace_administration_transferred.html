@@ -1,0 +1,24 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, panel %}
+
+{% block title %}You now administer {{ namespace }}{% endblock %}
+{% block preheader %}Role management for {{ namespace }} has been handed to you.{% endblock %}
+
+{% block content %}
+{{ heading("You now administer " ~ namespace) }}
+<p>
+  <strong class="t-h" style="color:#09090b;">{{ previous_admin }}</strong> deleted their {{ app_name }} account. They were
+  the last member of <strong class="t-h" style="color:#09090b;">{{ namespace }}</strong> who could manage roles, so
+  role management has been handed to you. Otherwise nobody could invite members, adjust permissions,
+  or administer the workspace again.
+</p>
+
+{{ panel("You can now", "Manage roles and members in " ~ namespace) }}
+
+<p style="margin:0;">
+  Nothing else about the workspace changed, and no data was lost. If someone else should hold this
+  instead, grant them role management and remove it from yourself.
+</p>
+{% endblock %}
+
+{% block reason %}You're receiving this because you are a member of {{ namespace }} on {{ app_name }}.{% endblock %}

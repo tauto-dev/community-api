@@ -1,0 +1,23 @@
+# Secrets: the apps load */dev.env at startup when present, so a copy in an
+# image would ship real credentials.
+**/.env
+**/*.env
+**/dev.env
+**/*.local.env
+# Build and compose files (docker/.env holds local compose secrets).
+docker
+
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.mypy_cache
+htmlcov
+coverage.xml
+junit-*.xml
+db
+docs
+tests

@@ -1,0 +1,33 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, panel, button, small, note %}
+
+{% block title %}{{ namespace }} has been closed{% endblock %}
+{% block preheader %}Your data is kept until {{ purge_date }}. Reopen it before then and nothing is lost.{% endblock %}
+
+{% block content %}
+{{ heading(namespace ~ " has been closed") }}
+<p>
+  The last member left <strong class="t-h" style="color:#09090b;">{{ namespace }}</strong>, so its {{ app_name }} billing
+  account has been closed. Any activity during the period just ended has been invoiced; nothing further will accrue.
+</p>
+
+{{ panel("Data kept until", purge_date) }}
+
+<p>
+  Everything in the namespace (projects, credentials, inventories and run history) stays intact until
+  that date. Reopen it before then and nothing is lost.
+</p>
+
+{{ button(restore_url, "Reopen " ~ namespace) }}
+
+{% call small() %}
+This link works once, only for {{ to_email }}, and expires on {{ purge_date }}. Reopening restores
+your access; you will be asked to re-enable billing before jobs can run again.
+{% endcall %}
+
+{% call note("Nothing to do?") %}
+Ignore this email and the namespace and all of its data will be deleted on {{ purge_date }}.
+{% endcall %}
+{% endblock %}
+
+{% block reason %}You're receiving this because you were a member of {{ namespace }} on {{ app_name }}.{% endblock %}

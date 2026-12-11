@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+{#-
+  Email layout. Gmail and Outlook ignore flexbox, shadows and much of <style>,
+  so structure is tables with inline styles; the <style> block only adds
+  mobile padding and dark mode, and the email still reads fine without it.
+  Colours are the app's (packages/ui/src/colors.config.ts in the web app repo): brand blue on
+  zinc. Repeated components live in _macros.html.
+-#}
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="x-apple-disable-message-reformatting" />
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <!--[if mso]>
+  <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+  <style>body, table, td, p, a, li, strong { font-family: 'Segoe UI', Arial, sans-serif !important; } .t-code { font-family: Consolas, 'Courier New', monospace !important; }</style>
+  <![endif]-->
+  <style>
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    img { border: 0; outline: none; text-decoration: none; }
+    p { margin: 0 0 16px; }
+    ul { margin: 0 0 16px; padding-left: 20px; }
+    li { margin: 0 0 6px; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+    @media (max-width: 600px) {
+      .t-wrap { padding: 24px 12px !important; }
+      .t-pad { padding-left: 24px !important; padding-right: 24px !important; }
+      .t-logo { padding-left: 18px !important; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .t-page { background-color: #09090b !important; }
+      .t-card { background-color: #18181b !important; border-color: #27272a !important; }
+      .t-panel { background-color: #232327 !important; border-color: #27272a !important; }
+      .t-rule { border-color: #27272a !important; }
+      .t-h, .t-h strong { color: #f4f4f5 !important; }
+      .t-body, .t-body strong { color: #d4d4d8 !important; }
+      .t-sec { color: #a1a1aa !important; }
+      .t-muted { color: #8e8e97 !important; }
+      .t-link { color: #60a5fa !important; }
+      .t-btn { background-color: #2563eb !important; border-color: #2563eb !important; }
+      .t-logo-light { display: none !important; }
+      .t-logo-dark { display: block !important; max-height: none !important; overflow: visible !important; }
+    }
+    [data-ogsb] .t-page { background-color: #09090b !important; }
+    [data-ogsb] .t-card { background-color: #18181b !important; border-color: #27272a !important; }
+    [data-ogsb] .t-panel { background-color: #232327 !important; }
+    [data-ogsc] .t-h { color: #f4f4f5 !important; }
+    [data-ogsc] .t-body { color: #d4d4d8 !important; }
+    [data-ogsc] .t-sec { color: #a1a1aa !important; }
+    [data-ogsc] .t-muted { color: #8e8e97 !important; }
+    [data-ogsc] .t-link { color: #60a5fa !important; }
+  </style>
+</head>
+<body class="t-page" style="margin:0; padding:0; background-color:#fafafa;">
+  {#- Inbox preview text; the filler keeps Gmail from pulling body copy into it. #}
+  <div style="display:none; max-height:0; max-width:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; opacity:0; color:transparent;">
+    {% block preheader %}{% endblock %}{% for _ in range(40) %}&#847;&zwnj;&nbsp;{% endfor %}
+  </div>
+
+  <table role="presentation" class="t-page" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fafafa" style="background-color:#fafafa;">
+    <tr>
+      <td class="t-wrap" align="center" style="padding:32px 16px;">
+        <!--[if mso]><table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+          <tr>
+            <td class="t-card" bgcolor="#ffffff" style="background-color:#ffffff; border:1px solid #e4e4e7; border-radius:12px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  {#- 34px, not 40px: the PNG carries 6px of padding, so the ink lines up with the text. #}
+                  <td class="t-logo" style="padding:32px 40px 0 34px;">
+                    <a href="{{ frontend_url }}" style="text-decoration:none;">
+                      <img class="t-logo-light" src="{{ asset_url }}/tauto-email-lockup-light@2x.png" width="108" height="44" alt="{{ app_name }}" style="display:block; width:108px; height:44px; border:0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-size:20px; font-weight:600; color:#09090b;" />
+                      <!--[if !mso]><!-->
+                      <div class="t-logo-dark" style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+                        <img src="{{ asset_url }}/tauto-email-lockup-dark@2x.png" width="108" height="44" alt="{{ app_name }}" style="display:block; width:108px; height:44px; border:0;" />
+                      </div>
+                      <!--<![endif]-->
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="t-pad t-body" style="padding:24px 40px 40px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:15px; line-height:24px; color:#3f3f46;">
+                    {% block content %}{% endblock %}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="t-pad t-muted" style="padding:24px 40px 0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:12px; line-height:18px; color:#6b6b74;">
+              <p style="margin:0 0 8px;">{% block reason %}You're receiving this because of activity on your {{ app_name }} account.{% endblock %}</p>
+              {% if support_contact %}
+              <p style="margin:0 0 8px;">Questions? <a class="t-muted" href="mailto:{{ support_contact }}" style="color:#6b6b74; text-decoration:underline;">{{ support_contact }}</a></p>
+              {% endif %}
+              <p style="margin:0;">{{ legal_entity or app_name }}{% if legal_address %}, {{ legal_address }}{% endif %} · <a class="t-muted" href="{{ frontend_url }}" style="color:#6b6b74; text-decoration:underline;">{{ frontend_host }}</a></p>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,3 @@
+"""
+Shared routes module.
+"""

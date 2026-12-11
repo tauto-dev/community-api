@@ -1,0 +1,48 @@
+# Local dev services for the APIs: Postgres, Redis, Keycloak (dev IdP).
+# Run from the api repo root:
+#   docker compose -f docker/compose.yaml up -d database redis auth
+# or from this folder: `docker compose up -d database redis auth`.
+# `name: api` keeps the project (and its volumes, e.g. api_postgres_data) the
+# same as when this file lived at the repo root.
+name: api
+
+services:
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    container_name: fastapi_backend_db
+    ports:
+      - 127.0.0.1:5432:5432
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: mysecretpassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    container_name: redis
+    ports:
+      - 127.0.0.1:6379:6379
+
+  auth:
+    image: quay.io/keycloak/keycloak:26.5.4
+    restart: unless-stopped
+    command: start-dev
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://database:5432/keycloak
+      KC_DB_USERNAME: root
+      KC_DB_PASSWORD: mysecretpassword
+
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
+
+volumes:
+  postgres_data:

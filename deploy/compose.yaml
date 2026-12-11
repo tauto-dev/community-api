@@ -1,0 +1,147 @@
+# Tauto community edition: Postgres, Redis, the root and tenant APIs and the web app.
+# Playbooks run as Jobs on a Kubernetes cluster you provide (see docs/self-hosting.md).
+#
+#   cp .env.example .env     # then fill it in
+#   docker compose up -d
+#
+# Open http://localhost:3000 and register: the first account becomes the administrator.
+# The web port is bound to 127.0.0.1: put a TLS reverse proxy in front of it for other
+# machines (docs/self-hosting.md). Do not publish it before the administrator has registered.
+name: tauto
+
+x-api-env: &api-env
+  TAUTO_EDITION: community
+  DEPLOYMENT_ENV: production
+  AUTO_MIGRATE: "true"
+  DB_HOST: database
+  DB_PORT: "5432"
+  DB_USER: postgres
+  DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+  ROOT_DB_NAME: tauto
+  # Hex password, so it is safe inside a URL.
+  REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379/0
+  SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+  FERNET_SECRET_KEY: ${FERNET_SECRET_KEY:?set FERNET_SECRET_KEY in .env}
+  INTERNAL_SHARED_SECRET: ${INTERNAL_SHARED_SECRET:?set INTERNAL_SHARED_SECRET in .env}
+  JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:?set JWT_PUBLIC_KEY in .env}
+  FRONTEND_URL: ${FRONTEND_URL:?set FRONTEND_URL in .env}
+  COMMUNITY_NAMESPACE: ${COMMUNITY_NAMESPACE:-community}
+  # Opt-in observability, off unless you set your own endpoints. Nothing is sent anywhere by default.
+  SENTRY_DSN: ${SENTRY_DSN:-}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  METRICS_ENABLED: ${METRICS_ENABLED:-false}
+
+x-healthcheck: &py-health
+  interval: 5s
+  timeout: 5s
+  retries: 30
+  start_period: 20s
+
+services:
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: tauto
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tauto"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+      # redis-cli reads its password from here: the healthcheck needs no argument.
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    # The password reaches redis-server on stdin, not as an argument that
+    # `docker inspect` and `ps` would show.
+    command: ["sh", "-c", "printf 'requirepass %s\\n' \"$$REDIS_PASSWORD\" | exec redis-server -"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Starts before root: root creates the community namespace through it.
+  tenant:
+    image: ghcr.io/${TAUTO_IMAGE_OWNER:?set TAUTO_IMAGE_OWNER in .env}/community-api-tenant:${TAUTO_VERSION:?set TAUTO_VERSION in .env (a release such as 0.1.0)}
+    restart: unless-stopped
+    depends_on:
+      database: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    environment:
+      <<: *api-env
+      TENANT_EXTERNAL_URL: ${TENANT_EXTERNAL_URL:-http://localhost:5001}
+      ROOT_EXTERNAL_URL: ${ROOT_EXTERNAL_URL:-http://localhost:5000}
+      # Removing a member deletes their account, which root does (internal call).
+      ROOT_API_URL: http://root:5000
+      # The runner images should be in a registry the tenant can reach (a missing one is
+      # logged, and runs fail until it is there; RUNNER_IMAGE_CHECK=strict refuses to boot).
+      # Default: the published runner (label 13).
+      ANSIBLE_IMAGES: ${ANSIBLE_IMAGES:-13=ghcr.io/${TAUTO_IMAGE_OWNER}/community-ansible:13}
+      RUNNER_IMAGE_CHECK: ${RUNNER_IMAGE_CHECK:-}
+      # The cluster that runs playbooks (the output of kubectl apply -f deploy/runner-rbac.yml).
+      K8S_DEFAULT_HOST: ${K8S_DEFAULT_HOST:?set K8S_DEFAULT_HOST in .env (see docs/self-hosting.md)}
+      K8S_DEFAULT_SA_TOKEN: ${K8S_DEFAULT_SA_TOKEN:?set K8S_DEFAULT_SA_TOKEN in .env (see docs/self-hosting.md)}
+      K8S_DEFAULT_CA_CERT: ${K8S_DEFAULT_CA_CERT:-}
+      K8S_DEFAULT_VERIFY_SSL: ${K8S_DEFAULT_VERIFY_SSL:-true}
+      RUNNER_RUNTIME_CLASS: ${RUNNER_RUNTIME_CLASS:-}
+    ports:
+      - ${TENANT_BIND:-127.0.0.1:5001}:5001
+    healthcheck:
+      <<: *py-health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health', timeout=4)"]
+
+  root:
+    image: ghcr.io/${TAUTO_IMAGE_OWNER}/community-api-root:${TAUTO_VERSION:?set TAUTO_VERSION in .env}
+    restart: unless-stopped
+    depends_on:
+      tenant: {condition: service_healthy}
+    environment:
+      <<: *api-env
+      TENANT_API_URL: http://tenant:5001
+      EXTERNAL_URL: ${ROOT_EXTERNAL_URL:-http://localhost:5000}
+      # Only root signs tokens: the tenant gets the public key alone.
+      JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY:?set JWT_PRIVATE_KEY in .env}
+      # Optional instance-wide sign-in through your own OpenID Connect provider.
+      OAUTH_OIDC_METADATA_URL: ${OAUTH_OIDC_METADATA_URL:-}
+      OAUTH_OIDC_CLIENT_ID: ${OAUTH_OIDC_CLIENT_ID:-}
+      OAUTH_OIDC_CLIENT_SECRET: ${OAUTH_OIDC_CLIENT_SECRET:-}
+      OAUTH_OIDC_DISPLAY_NAME: ${OAUTH_OIDC_DISPLAY_NAME:-}
+      OAUTH_OIDC_DEFAULT_ROLE: ${OAUTH_OIDC_DEFAULT_ROLE:-}
+    ports:
+      - ${ROOT_BIND:-127.0.0.1:5000}:5000
+    healthcheck:
+      <<: *py-health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=4)"]
+
+  web:
+    image: ghcr.io/${TAUTO_IMAGE_OWNER}/community-app:${TAUTO_VERSION:?set TAUTO_VERSION in .env}
+    restart: unless-stopped
+    depends_on:
+      root: {condition: service_healthy}
+    environment:
+      APP_URL: ${FRONTEND_URL}
+      ROOT_API_URL: http://root:5000
+      TENANT_API_URL: http://tenant:5001
+      # Where the browser is sent to start an OIDC sign-in: root as users reach it.
+      ROOT_PUBLIC_URL: ${ROOT_EXTERNAL_URL:-http://localhost:5000}
+      JWT_COOKIE_ENC_KEY: ${JWT_COOKIE_ENC_KEY:?set JWT_COOKIE_ENC_KEY in .env}
+      INTERNAL_SHARED_SECRET: ${INTERNAL_SHARED_SECRET:?set INTERNAL_SHARED_SECRET in .env}
+    ports:
+      - ${WEB_BIND:-127.0.0.1:3000}:3000
+    healthcheck:
+      <<: *py-health
+      # The image is distroless: only node is there. Any answer below 500 (a redirect to
+      # the sign-in page included) means the server is up.
+      test: ["CMD", "/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:3000/',{redirect:'manual'}).then(r=>process.exit(r.status<500?0:1),()=>process.exit(1))"]
+
+volumes:
+  postgres_data:

@@ -1,0 +1,4 @@
+# Build context = repo root (docker/docker-bake.hcl). The runner image only
+# copies the callback plugin, so nothing else is sent to the builder.
+*
+!tenant/ansible_plugins/callback/

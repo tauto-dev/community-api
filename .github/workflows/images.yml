@@ -1,0 +1,143 @@
+name: Images
+
+# Builds the root and tenant API images and the Ansible runner from
+# docker/docker-bake.hcl. Pull requests only build. A v* tag publishes the semver
+# tags (X.Y.Z, X.Y, X, latest); a push to main publishes only main and sha-<short>.
+# Pushes go to GHCR under this repository's owner with the built-in GITHUB_TOKEN;
+# each pushed image is scanned (Trivy, fails on CRITICAL) and signed (keyless cosign).
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build images
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+      # Keyless cosign: the workflow's OIDC identity signs, no key to leak.
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - name: Push only from main and v* tags
+        id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          if [ "$EVENT" != pull_request ] && { [ "$REF" = refs/heads/main ] || [[ "$REF" == refs/tags/v* ]]; }; then
+            echo "push=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "push=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Log in to GHCR
+        if: steps.mode.outputs.push == 'true'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: echo "$GHCR_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+      - name: Registry and version
+        id: reg
+        env:
+          OWNER: ${{ github.repository_owner }}
+          PUSH: ${{ steps.mode.outputs.push }}
+          REF: ${{ github.ref }}
+        # GHCR names must be lowercase. The Ansible runner keeps its own moving <major>
+        # tag (it follows the Ansible release, not the Tauto one); a pushed image also
+        # gets SBOM/provenance.
+        run: |
+          echo "registry=ghcr.io/${OWNER,,}" >> "$GITHUB_OUTPUT"
+          echo "REGISTRY=ghcr.io/${OWNER,,}" >> "$GITHUB_ENV"
+          echo "BRANCH=main" >> "$GITHUB_ENV"
+          if [ "$PUSH" = true ]; then echo "SHA=${GITHUB_SHA::7}" >> "$GITHUB_ENV"; fi
+          if [[ "$REF" == refs/tags/v* ]]; then echo "VERSION=${REF#refs/tags/v}" >> "$GITHUB_ENV"; fi
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ steps.reg.outputs.registry }}/community-api
+          flavor: latest=false
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') && !contains(github.ref, '-') }}
+            type=raw,value=main,enable=${{ github.ref == 'refs/heads/main' }}
+            type=sha,prefix=sha-,format=short,enable=${{ github.ref == 'refs/heads/main' }}
+      # The same tag list for each API image (repeated --set lines append).
+      - name: Tags for the API images
+        id: tags
+        env:
+          META_TAGS: ${{ steps.meta.outputs.tags }}
+          REGISTRY: ${{ steps.reg.outputs.registry }}
+        run: |
+          {
+            echo 'set<<EOF'
+            for app in root tenant; do
+              while read -r ref; do
+                if [ -n "$ref" ]; then echo "$app.tags=$REGISTRY/community-api-$app:${ref##*:}"; fi
+              done <<<"$META_TAGS"
+            done
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+      # No build cache here: a poisoned cache would ship straight to users.
+      - id: bake
+        uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
+        env:
+          # Max-mode provenance would land in the metadata output and make it too big to
+          # pass as an env var; it is still attached to every image as an attestation.
+          BUILDX_METADATA_PROVENANCE: disabled
+        with:
+          source: .
+          files: docker/docker-bake.hcl
+          targets: api,ansible
+          push: ${{ steps.mode.outputs.push == 'true' }}
+          set: ${{ steps.tags.outputs.set }}
+      - name: Pushed image digests
+        if: steps.mode.outputs.push == 'true'
+        env:
+          METADATA: ${{ steps.bake.outputs.metadata }}
+        # One <repository>@<digest> per pushed image, from bake's build metadata.
+        run: |
+          jq -r '.[] | select(type == "object" and has("containerimage.digest"))
+            | "\(.["image.name"] | split(",")[0] | sub(":[^:/]+$"; ""))@\(.["containerimage.digest"])"' \
+            <<<"$METADATA" > images.txt
+          cat images.txt
+          # Empty means the metadata format changed: fail rather than sign nothing.
+          test -s images.txt || { echo "::error::no pushed images in bake metadata"; exit 1; }
+      # After the push, before signing: an image with a CRITICAL fixable CVE or a leaked
+      # secret stays unsigned. Same Trivy version as the private pipeline.
+      - name: Scan pushed images
+        if: steps.mode.outputs.push == 'true'
+        run: |
+          # renovate: datasource=docker
+          TRIVY=aquasec/trivy:0.76.0@sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222
+          failed=0
+          while read -r image; do
+            docker run --rm -v trivy-cache:/root/.cache -v "$HOME/.docker/config.json:/root/.docker/config.json:ro" \
+              -v "$PWD/docker/trivy-secret.yaml:/trivy-secret.yaml:ro" "$TRIVY" image \
+              --quiet --table-mode detailed --secret-config /trivy-secret.yaml \
+              --exit-code 1 --severity CRITICAL --ignore-unfixed "$image" || failed=1
+          done < images.txt
+          exit $failed
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        if: steps.mode.outputs.push == 'true'
+      - name: Sign pushed images
+        if: steps.mode.outputs.push == 'true'
+        run: xargs -r cosign sign --yes < images.txt

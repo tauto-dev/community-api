@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, code_block, note %}
+
+{% block title %}{{ code }} is your {{ app_name }} verification code{% endblock %}
+{% block preheader %}Confirm your email address. Expires in {{ ttl_minutes }} minutes.{% endblock %}
+
+{% block content %}
+{{ heading("Confirm your email") }}
+<p>Enter this code to confirm this address and finish setting up your {{ app_name }} account.</p>
+
+{{ code_block(code, ttl_minutes) }}
+
+{% call note("Didn't create an account?") %}
+You can ignore this email; the account stays locked until this code is entered.
+{{ app_name }} will never ask you for it by phone, email or chat.
+{% endcall %}
+{% endblock %}
+
+{% block reason %}You're receiving this because this address was used to create or sign in to a {{ app_name }} account.{% endblock %}

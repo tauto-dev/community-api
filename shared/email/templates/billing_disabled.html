@@ -1,0 +1,26 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, note %}
+
+{% block title %}Billing disabled for {{ namespace }}{% endblock %}
+{% block preheader %}No new play can start in {{ namespace }}. Your data is kept.{% endblock %}
+
+{% block content %}
+{{ heading("Billing disabled") }}
+<p>
+  We confirm that billing was disabled for <strong class="t-h" style="color:#09090b;">{{ namespace }}</strong> on
+  <strong class="t-h" style="color:#09090b;">{{ requested_on }}</strong>. This ends your paid {{ app_name }} subscription for
+  this workspace.
+</p>
+
+<p style="margin:0 0 8px;"><strong class="t-h" style="color:#09090b;">What this means</strong></p>
+<ul>
+  <li>No new play can start in this workspace from now on.</li>
+  <li>Runs that had already started finish normally; their usage appears on a final invoice.</li>
+  <li>Nothing else will be charged.</li>
+  <li>Your projects, credentials, inventories and run history are kept. You can re-enable billing at any time from the billing page.</li>
+</ul>
+
+{% call note("Didn't do this?") %}Reply to this email or contact support right away.{% endcall %}
+{% endblock %}
+
+{% block reason %}You're receiving this because you manage billing for {{ namespace }} on {{ app_name }}.{% endblock %}

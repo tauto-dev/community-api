@@ -1,0 +1,59 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, link, note %}
+{#- Legal copy (C. conso L221-13, R221-1/R221-3): restyle freely, never reword. #}
+
+{% block title %}Your {{ app_name }} order for {{ namespace }}{% endblock %}
+{% block preheader %}Your confirmation of the contract, with your right of withdrawal.{% endblock %}
+
+{% block content %}
+{{ heading("Order confirmed") }}
+<p>
+  Thank you. On <strong class="t-h" style="color:#09090b;">{{ ordered_on }}</strong> you ordered the {{ app_name }} usage-based service for
+  the workspace <strong class="t-h" style="color:#09090b;">{{ namespace }}</strong>, with obligation to pay.
+</p>
+
+<p style="margin:0 0 8px;"><strong class="t-h" style="color:#09090b;">Your order</strong></p>
+<ul>
+  {% if free_minutes %}<li>Your free plan starts now: {{ free_minutes }} minutes of managed run time, within {{ free_days }} days. Nothing is charged during it.</li>
+  <li>When it ends, paid usage starts on the card you registered, with no further action from you.</li>
+  {% endif %}<li>No fixed fee: usage is metered and invoiced monthly, in arrears, to the card you registered.</li>
+  <li>Current prices and your usage: {{ link(billing_url) }}</li>
+  <li>Terms of Service in force on that date: attached as PDF, also at {{ link(terms_url) }}</li>
+  <li>You can stop at any time from Billing → Disable billing.</li>
+</ul>
+
+<p style="margin:0 0 8px;"><strong class="t-h" style="color:#09090b;">Right of withdrawal (consumers)</strong></p>
+<p>
+  You have the right to withdraw from this contract within 14 days without giving any reason. The
+  period expires 14 days after {{ ordered_on }}. To exercise it, inform {{ legal_entity }}{% if legal_address %},
+  {{ legal_address }}{% endif %}, {{ support_email }}, of your decision by an unequivocal statement
+  (for example by email). You may use the model form below, but it is not obligatory.
+</p>
+<p>
+  We will reimburse all payments received from you within 14 days of your decision, using the same
+  means of payment, at no cost to you. As you requested that the service start immediately, you will
+  pay an amount proportionate to what was provided until you informed us of your withdrawal — the usage
+  metered until then.
+</p>
+
+<p style="margin:0 0 8px;"><strong class="t-h" style="color:#09090b;">Model withdrawal form</strong></p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">
+  <tr>
+    <td class="t-panel t-sec" bgcolor="#f4f4f5" style="background-color:#f4f4f5; border:1px solid #e4e4e7; border-radius:8px; padding:16px 20px; font-size:13px; line-height:20px; color:#52525b;">
+  To {{ legal_entity }}{% if legal_address %}, {{ legal_address }}{% endif %}, {{ support_email }}:<br />
+  I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract for the provision of the
+  following service: {{ app_name }} — workspace "{{ namespace }}"<br />
+  Ordered on (*): {{ ordered_on }}<br />
+  Name of consumer(s): …<br />
+  Address of consumer(s): …<br />
+  Signature of consumer(s) (only if this form is notified on paper): …<br />
+  Date: …<br />
+  (*) Delete as appropriate.
+    </td>
+  </tr>
+</table>
+
+{% call note("Keep this email:") %}it is your confirmation of the contract.{% endcall %}
+{% endblock %}
+
+{% block reason %}You're receiving this because you ordered the paid {{ app_name }} service for {{ namespace }}.{% endblock %}

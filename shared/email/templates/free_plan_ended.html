@@ -1,0 +1,24 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, link, note %}
+
+{% block title %}Your {{ app_name }} free plan for {{ namespace }} has ended{% endblock %}
+{% block preheader %}Runs in {{ namespace }} are now billed to your saved card.{% endblock %}
+
+{% block content %}
+{{ heading("Your free plan has ended") }}
+<p>
+  The free plan for <strong class="t-h" style="color:#09090b;">{{ namespace }}</strong> is used up, so paid usage has
+  started on the card you saved, as agreed when you added it.
+</p>
+
+<p style="margin:0 0 8px;"><strong class="t-h" style="color:#09090b;">What this means</strong></p>
+<ul>
+  <li>Nothing has been charged yet. Only runs from now on are billed, invoiced monthly in arrears.</li>
+  <li>Prices, your usage and an optional spend limit: {{ link(billing_url) }}</li>
+  <li>You can stop at any time from Billing → Disable billing.</li>
+</ul>
+
+{% call note("Didn't expect this?") %}Reply to this email or contact support.{% endcall %}
+{% endblock %}
+
+{% block reason %}You're receiving this because you manage billing for {{ namespace }} on {{ app_name }}.{% endblock %}

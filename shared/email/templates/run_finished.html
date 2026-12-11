@@ -1,0 +1,18 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, panel, button %}
+
+{% block title %}Run {{ status }}: {{ play }}{% endblock %}
+{% block preheader %}{{ play }} {{ status }} in {{ namespace }}.{% endblock %}
+
+{% block content %}
+{{ heading("Run " ~ status) }}
+<p>
+  The play <strong class="t-h" style="color:#09090b;">{{ play }}</strong> finished with status
+  <strong class="t-h" style="color:#09090b;">{{ status }}</strong> in {{ namespace }}.
+</p>
+{{ panel("Run", run_name) }}
+{% if reason %}{{ panel("Reason", reason) }}{% endif %}
+{{ button(run_url, "View the run") }}
+{% endblock %}
+
+{% block reason %}{% if personal %}You're receiving this because you started this run and asked to be emailed when your runs end this way (account page, Preferences).{% else %}You're receiving this because the notification "{{ target }}" in {{ namespace }} on {{ app_name }} lists your address.{% endif %}{% endblock %}

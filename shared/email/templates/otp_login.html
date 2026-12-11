@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, code_block, note %}
+
+{% block title %}{{ code }} is your {{ app_name }} sign-in code{% endblock %}
+{% block preheader %}Expires in {{ ttl_minutes }} minutes. Never share it.{% endblock %}
+
+{% block content %}
+{{ heading("Sign in to " ~ app_name) }}
+<p>Enter this code to finish signing in.</p>
+
+{{ code_block(code, ttl_minutes) }}
+
+{% call note("Didn't request this?") %}
+You can ignore this email; nobody can sign in without this code.
+{{ app_name }} will never ask you for it by phone, email or chat.
+{% endcall %}
+{% endblock %}
+
+{% block reason %}You're receiving this because a sign-in code was requested for this address on {{ app_name }}.{% endblock %}

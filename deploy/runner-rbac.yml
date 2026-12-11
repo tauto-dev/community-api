@@ -1,0 +1,297 @@
+# Cluster RBAC for Tauto: the single source of truth for what the `runner`
+# ServiceAccount may do. Apply it once on the cluster that runs your playbooks:
+#
+#   kubectl apply -f deploy/runner-rbac.yml
+#
+# Safe to re-apply after an upgrade. The runner-token Secret at the end gives the
+# ServiceAccount a long-lived token: that is the value for K8S_DEFAULT_SA_TOKEN when
+# Tauto runs outside the cluster (the docker compose setup). See docs/self-hosting.md.
+#
+# Scope: cluster-wide, the runner may only manage namespaces. Pods, Jobs,
+# Secrets... are granted per namespace by a RoleBinding the tenant API
+# creates in each namespace it makes, and the admission policies below only let
+# it do that in namespaces labelled tauto.io/tenant=true. So the runner cannot touch
+# kube-system or any namespace it did not create.
+#
+# The runner token can still create pods, so the policies below also bound WHAT
+# a pod may be: no privileged containers, no hostPath, no host namespaces or ports,
+# no added capability. Namespaces it creates must carry the Pod Security label
+# pod-security.kubernetes.io/enforce=restricted, and it cannot relabel them.
+# Policies are native ValidatingAdmissionPolicy (Kubernetes 1.30+, on by default in k3s);
+# no Kyverno needed.
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: runner
+  namespace: default
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: runner-role
+rules:
+  # delete: namespace purge (tenant/routes/internal.py → delete_namespace)
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    verbs: ["get", "list", "create", "delete"]
+  # get + create: the per-namespace RoleBinding below
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["rolebindings"]
+    verbs: ["get", "create"]
+  # bind: may hand out runner-namespaced, and nothing else
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["clusterroles"]
+    resourceNames: ["runner-namespaced"]
+    verbs: ["bind"]
+
+---
+# Granted inside each tenant namespace only, never cluster-wide.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: runner-namespaced
+rules:
+  # patch: the log-archive finalizer on run pods (tenant/services/run_log_retention.py)
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "create", "delete", "watch", "patch"]
+  - apiGroups: [""]
+    resources: ["pods/log", "events", "configmaps", "secrets"]
+    verbs: ["get", "list", "create", "delete", "watch"]
+  # patch: suspend a run's Job while its final logs are captured
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "create", "delete", "watch", "patch"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: runner-binding
+subjects:
+  - kind: ServiceAccount
+    name: runner
+    namespace: default
+roleRef:
+  kind: ClusterRole
+  name: runner-role
+  apiGroup: rbac.authorization.k8s.io
+
+---
+# What RBAC cannot express: which namespaces. Any service account named
+# `runner` may only create namespaces labelled tauto.io/tenant=true AND
+# pod-security.kubernetes.io/enforce=restricted, delete those, and never change a
+# namespace's labels afterwards (so it cannot lift the Pod Security level).
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: runner-guard-namespaces
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE", "DELETE"]
+        resources: ["namespaces"]
+  matchConditions:
+    - name: is-runner
+      expression: >-
+        request.userInfo.username.startsWith('system:serviceaccount:')
+        && request.userInfo.username.endsWith(':runner')
+  validations:
+    - expression: >-
+        request.operation != 'CREATE'
+        || object.metadata.?labels[?'tauto.io/tenant'].orValue('') == 'true'
+      message: namespaces created by the runner must be labelled tauto.io/tenant=true
+    - expression: >-
+        request.operation != 'CREATE'
+        || object.metadata.?labels[?'pod-security.kubernetes.io/enforce'].orValue('') == 'restricted'
+      message: namespaces created by the runner must be labelled pod-security.kubernetes.io/enforce=restricted
+    - expression: >-
+        request.operation != 'DELETE'
+        || oldObject.metadata.?labels[?'tauto.io/tenant'].orValue('') == 'true'
+      message: the runner may only delete tenant namespaces
+    - expression: >-
+        request.operation != 'UPDATE'
+        || object.metadata.?labels.orValue({}) == oldObject.metadata.?labels.orValue({})
+      message: the runner may not change namespace labels
+
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: runner-guard-namespaces
+spec:
+  policyName: runner-guard-namespaces
+  validationActions: ["Deny"]
+
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: runner-guard-rolebindings
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["rbac.authorization.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["rolebindings"]
+  matchConditions:
+    - name: is-runner
+      expression: >-
+        request.userInfo.username.startsWith('system:serviceaccount:')
+        && request.userInfo.username.endsWith(':runner')
+  validations:
+    - expression: namespaceObject.metadata.?labels[?'tauto.io/tenant'].orValue('') == 'true'
+      message: the runner may only create RoleBindings inside tenant namespaces
+    - expression: >-
+        object.subjects.all(s, s.kind == 'ServiceAccount'
+        && 'system:serviceaccount:' + s.namespace + ':' + s.name == request.userInfo.username)
+      message: the runner may only bind itself
+
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: runner-guard-rolebindings
+spec:
+  policyName: runner-guard-rolebindings
+  validationActions: ["Deny"]
+
+---
+# What a pod in a tenant namespace may be, whoever creates it (the Job controller
+# creates run pods, not the runner). The runtime class is deliberately not
+# constrained: gVisor (RUNNER_RUNTIME_CLASS) is optional.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: runner-guard-pods
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  variables:
+    - name: pod
+      expression: object.spec
+    - name: containers
+      expression: >-
+        variables.pod.containers
+        + variables.pod.?initContainers.orValue([])
+        + variables.pod.?ephemeralContainers.orValue([])
+  validations:
+    - expression: >-
+        !variables.pod.?hostNetwork.orValue(false) && !variables.pod.?hostPID.orValue(false)
+        && !variables.pod.?hostIPC.orValue(false)
+      message: host network, PID and IPC namespaces are not allowed
+    - expression: >-
+        variables.containers.all(c, !c.?securityContext.?privileged.orValue(false)
+        && c.?securityContext.?allowPrivilegeEscalation.orValue(true) == false)
+      message: containers must not be privileged and must set allowPrivilegeEscalation=false
+    - expression: variables.containers.all(c, c.?ports.orValue([]).all(p, p.?hostPort.orValue(0) == 0))
+      message: hostPort is not allowed
+    - expression: >-
+        variables.containers.all(c, size(c.?securityContext.?capabilities.?add.orValue([])) == 0)
+      message: containers may not add Linux capabilities
+    - expression: variables.pod.?volumes.orValue([]).all(v, !has(v.hostPath))
+      message: hostPath volumes are not allowed
+    # Only on CREATE: the scheduler sets nodeName later, and the cleanup of a
+    # finished pod (finalizer removal) is an UPDATE.
+    - expression: request.operation != 'CREATE' || variables.pod.?nodeName.orValue('') == ''
+      message: pods must be placed by the scheduler, not pinned to a node
+
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: runner-guard-pods
+spec:
+  policyName: runner-guard-pods
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        tauto.io/tenant: "true"
+
+---
+# The same rules on the Jobs the runner creates, so a bad pod template is refused
+# at submission instead of failing later in the Job controller.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: runner-guard-jobs
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["batch"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["jobs"]
+  matchConditions:
+    - name: is-runner
+      expression: >-
+        request.userInfo.username.startsWith('system:serviceaccount:')
+        && request.userInfo.username.endsWith(':runner')
+  variables:
+    - name: pod
+      expression: object.spec.template.spec
+    - name: containers
+      expression: >-
+        variables.pod.containers
+        + variables.pod.?initContainers.orValue([])
+        + variables.pod.?ephemeralContainers.orValue([])
+  validations:
+    - expression: >-
+        !variables.pod.?hostNetwork.orValue(false) && !variables.pod.?hostPID.orValue(false)
+        && !variables.pod.?hostIPC.orValue(false)
+      message: host network, PID and IPC namespaces are not allowed
+    - expression: >-
+        variables.containers.all(c, !c.?securityContext.?privileged.orValue(false)
+        && c.?securityContext.?allowPrivilegeEscalation.orValue(true) == false)
+      message: containers must not be privileged and must set allowPrivilegeEscalation=false
+    - expression: variables.containers.all(c, c.?ports.orValue([]).all(p, p.?hostPort.orValue(0) == 0))
+      message: hostPort is not allowed
+    - expression: >-
+        variables.containers.all(c, size(c.?securityContext.?capabilities.?add.orValue([])) == 0)
+      message: containers may not add Linux capabilities
+    - expression: variables.pod.?volumes.orValue([]).all(v, !has(v.hostPath))
+      message: hostPath volumes are not allowed
+    - expression: variables.pod.?nodeName.orValue('') == ''
+      message: pods must be placed by the scheduler, not pinned to a node
+
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: runner-guard-jobs
+spec:
+  policyName: runner-guard-jobs
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        tauto.io/tenant: "true"
+
+---
+# Long-lived token for the `runner` ServiceAccount (outside-the-cluster setups).
+# Read it with:
+#   kubectl get secret runner-token -n default -o jsonpath='{.data.token}' | base64 -d
+# and the CA (base64, as K8S_DEFAULT_CA_CERT expects) with:
+#   kubectl get secret runner-token -n default -o jsonpath='{.data.ca\.crt}'
+apiVersion: v1
+kind: Secret
+metadata:
+  name: runner-token
+  namespace: default
+  annotations:
+    kubernetes.io/service-account.name: runner
+type: kubernetes.io/service-account-token

@@ -1,0 +1,4512 @@
+{
+  "components": {
+    "schemas": {
+      "APITokenCreateResponse": {
+        "description": "Response when creating a token - includes the actual token value.",
+        "properties": {
+          "createdAt": {
+            "title": "Createdat",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "namespace_id": {
+            "title": "Namespace Id",
+            "type": "integer"
+          },
+          "namespace_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Namespace Name"
+          },
+          "permissions": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Permissions",
+            "type": "object"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          },
+          "token_last_chars": {
+            "title": "Token Last Chars",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "namespace_id",
+          "namespace_name",
+          "permissions",
+          "token",
+          "token_last_chars",
+          "is_active",
+          "expires_at",
+          "createdAt"
+        ],
+        "title": "APITokenCreateResponse",
+        "type": "object"
+      },
+      "APITokenDetailResponse": {
+        "description": "Single API token detail response.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/APITokenResponse"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "APITokenDetailResponse",
+        "type": "object"
+      },
+      "APITokenListResponse": {
+        "description": "List of API tokens response.",
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/APITokenResponse"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "APITokenListResponse",
+        "type": "object"
+      },
+      "APITokenResponse": {
+        "description": "API token response (without the actual token value for list/get).",
+        "properties": {
+          "createdAt": {
+            "title": "Createdat",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "is_mcp": {
+            "default": false,
+            "title": "Is Mcp",
+            "type": "boolean"
+          },
+          "last_used_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Used At"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "namespace_id": {
+            "title": "Namespace Id",
+            "type": "integer"
+          },
+          "namespace_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Namespace Name"
+          },
+          "permissions": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Permissions",
+            "type": "object"
+          },
+          "token_last_chars": {
+            "title": "Token Last Chars",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "namespace_id",
+          "namespace_name",
+          "permissions",
+          "token_last_chars",
+          "is_mcp",
+          "is_active",
+          "last_used_at",
+          "expires_at",
+          "createdAt"
+        ],
+        "title": "APITokenResponse",
+        "type": "object"
+      },
+      "AccentRequest": {
+        "description": "The accent colour theme a user picked on their account page.",
+        "properties": {
+          "accent": {
+            "enum": [
+              "lime",
+              "glacier",
+              "ultraviolet",
+              "rose",
+              "ocean"
+            ],
+            "title": "Accent",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accent"
+        ],
+        "title": "AccentRequest",
+        "type": "object"
+      },
+      "Body_accept_invitation_api_v1_invitations_accept_post": {
+        "properties": {
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "Body_accept_invitation_api_v1_invitations_accept_post",
+        "type": "object"
+      },
+      "Body_create_invitation_api_v1_invitations_post": {
+        "properties": {
+          "expires_hours": {
+            "default": 48,
+            "maximum": 720.0,
+            "minimum": 1.0,
+            "title": "Expires Hours",
+            "type": "integer"
+          },
+          "invited_name": {
+            "title": "Invited Name",
+            "type": "string"
+          },
+          "namespace": {
+            "title": "Namespace",
+            "type": "string"
+          },
+          "roles": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "namespace",
+          "invited_name"
+        ],
+        "title": "Body_create_invitation_api_v1_invitations_post",
+        "type": "object"
+      },
+      "Body_create_token_api_v1_tokens_post": {
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "expires_in_days": {
+            "default": 90,
+            "description": "Days until expiry, 1-365; 0 = never expires",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Expires In Days",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "namespace_id": {
+            "description": "Namespace ID the token is scoped to",
+            "title": "Namespace Id",
+            "type": "integer"
+          },
+          "permissions": {
+            "description": "JSON object of permissions: {resource: [actions]}",
+            "title": "Permissions",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "namespace_id",
+          "permissions"
+        ],
+        "title": "Body_create_token_api_v1_tokens_post",
+        "type": "object"
+      },
+      "Body_delete_own_account_api_v1_users_me_delete": {
+        "properties": {
+          "password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password"
+          }
+        },
+        "title": "Body_delete_own_account_api_v1_users_me_delete",
+        "type": "object"
+      },
+      "Body_disable_two_factor_api_v1_users_me_2fa_disable_post": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "Body_disable_two_factor_api_v1_users_me_2fa_disable_post",
+        "type": "object"
+      },
+      "Body_enable_two_factor_api_v1_users_me_2fa_enable_post": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "Body_enable_two_factor_api_v1_users_me_2fa_enable_post",
+        "type": "object"
+      },
+      "Body_identify_email_api_v1_auth_identify_post": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "Body_identify_email_api_v1_auth_identify_post",
+        "type": "object"
+      },
+      "Body_login_api_v1_auth_login_post": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "Body_login_api_v1_auth_login_post",
+        "type": "object"
+      },
+      "Body_put_namespace_logo_api_v1_namespaces__name__logo_put": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_put_namespace_logo_api_v1_namespaces__name__logo_put",
+        "type": "object"
+      },
+      "Body_regenerate_backup_codes_api_v1_users_me_2fa_backup_codes_regenerate_post": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "Body_regenerate_backup_codes_api_v1_users_me_2fa_backup_codes_regenerate_post",
+        "type": "object"
+      },
+      "Body_register_api_v1_auth_register_post": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "invitation_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invitation Token"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password"
+          },
+          "terms_version": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terms Version"
+          }
+        },
+        "required": [
+          "email",
+          "name"
+        ],
+        "title": "Body_register_api_v1_auth_register_post",
+        "type": "object"
+      },
+      "Body_request_email_change_api_v1_users_me_change_email_post": {
+        "properties": {
+          "current_password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Password"
+          },
+          "new_email": {
+            "title": "New Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "new_email"
+        ],
+        "title": "Body_request_email_change_api_v1_users_me_change_email_post",
+        "type": "object"
+      },
+      "Body_request_password_change_api_v1_users_me_change_password_post": {
+        "properties": {
+          "current_password": {
+            "title": "Current Password",
+            "type": "string"
+          },
+          "new_password": {
+            "title": "New Password",
+            "type": "string"
+          },
+          "totp_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Totp Code"
+          }
+        },
+        "required": [
+          "current_password",
+          "new_password"
+        ],
+        "title": "Body_request_password_change_api_v1_users_me_change_password_post",
+        "type": "object"
+      },
+      "Body_reset_password_api_v1_auth_password_reset_post": {
+        "properties": {
+          "new_password": {
+            "title": "New Password",
+            "type": "string"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "new_password"
+        ],
+        "title": "Body_reset_password_api_v1_auth_password_reset_post",
+        "type": "object"
+      },
+      "Body_update_current_user_profile_api_v1_users_me_patch": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "title": "Body_update_current_user_profile_api_v1_users_me_patch",
+        "type": "object"
+      },
+      "Body_update_token_api_v1_tokens__token_id__put": {
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "permissions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "JSON object of permissions: {resource: [actions]}",
+            "title": "Permissions"
+          }
+        },
+        "title": "Body_update_token_api_v1_tokens__token_id__put",
+        "type": "object"
+      },
+      "Body_verify_email_change_api_v1_users_me_change_email_verify_post": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "new_email": {
+            "title": "New Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "new_email",
+          "code"
+        ],
+        "title": "Body_verify_email_change_api_v1_users_me_change_email_verify_post",
+        "type": "object"
+      },
+      "Body_verify_password_change_api_v1_users_me_change_password_verify_post": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "Body_verify_password_change_api_v1_users_me_change_password_verify_post",
+        "type": "object"
+      },
+      "Body_verify_two_factor_api_v1_auth_2fa_verify_post": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "Body_verify_two_factor_api_v1_auth_2fa_verify_post",
+        "type": "object"
+      },
+      "BulkDeleteRequest": {
+        "description": "Request body for bulk-delete endpoints.",
+        "properties": {
+          "names": {
+            "description": "List of entity names to delete (1\u2013100 items).",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Names",
+            "type": "array"
+          }
+        },
+        "required": [
+          "names"
+        ],
+        "title": "BulkDeleteRequest",
+        "type": "object"
+      },
+      "BulkDeleteResponse": {
+        "description": "Response body for bulk-delete endpoints.",
+        "properties": {
+          "deleted": {
+            "description": "Names of entities that were successfully deleted.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Deleted",
+            "type": "array"
+          },
+          "errors": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Map of entity name \u2192 error message for any that failed.",
+            "title": "Errors",
+            "type": "object"
+          }
+        },
+        "required": [
+          "deleted",
+          "errors"
+        ],
+        "title": "BulkDeleteResponse",
+        "type": "object"
+      },
+      "CsrfTokenResponse": {
+        "description": "Token to send back in ``X-CSRFToken`` on mutating requests.",
+        "properties": {
+          "csrf_token": {
+            "title": "Csrf Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "csrf_token"
+        ],
+        "title": "CsrfTokenResponse",
+        "type": "object"
+      },
+      "FeatureState": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "degraded",
+              "disabled"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled",
+          "status"
+        ],
+        "title": "FeatureState",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "features": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FeatureState"
+            },
+            "title": "Features",
+            "type": "object"
+          },
+          "services": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ServiceCheck"
+            },
+            "title": "Services",
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "healthy",
+              "degraded"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "services",
+          "features"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "IdentifyResponse": {
+        "description": "Available authentication methods for a given email address.",
+        "properties": {
+          "exists": {
+            "title": "Exists",
+            "type": "boolean"
+          },
+          "has_oauth": {
+            "title": "Has Oauth",
+            "type": "boolean"
+          },
+          "has_otp": {
+            "title": "Has Otp",
+            "type": "boolean"
+          },
+          "has_password": {
+            "title": "Has Password",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "exists",
+          "has_password",
+          "has_otp",
+          "has_oauth"
+        ],
+        "title": "IdentifyResponse",
+        "type": "object"
+      },
+      "InvitationAcceptedResponse": {
+        "description": "Invitation accepted response.",
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "namespace": {
+            "title": "Namespace",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message",
+          "namespace"
+        ],
+        "title": "InvitationAcceptedResponse",
+        "type": "object"
+      },
+      "InvitationCreatedResponse": {
+        "description": "Invitation created response.",
+        "properties": {
+          "expires_at": {
+            "title": "Expires At",
+            "type": "string"
+          },
+          "invite_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invite Url"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message",
+          "token",
+          "expires_at"
+        ],
+        "title": "InvitationCreatedResponse",
+        "type": "object"
+      },
+      "InvitationListItem": {
+        "description": "An invitation as listed for a namespace's admins (no token).",
+        "properties": {
+          "createdAt": {
+            "title": "Createdat",
+            "type": "string"
+          },
+          "expires_at": {
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "invite_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invite Url"
+          },
+          "invited_name": {
+            "title": "Invited Name",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "used": {
+            "title": "Used",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "invited_name",
+          "roles",
+          "expires_at",
+          "used",
+          "createdAt"
+        ],
+        "title": "InvitationListItem",
+        "type": "object"
+      },
+      "InvitationPreview": {
+        "description": "What the community invite page shows before sign-up.",
+        "properties": {
+          "expires_at": {
+            "title": "Expires At",
+            "type": "string"
+          },
+          "invited_name": {
+            "title": "Invited Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "invited_name",
+          "expires_at"
+        ],
+        "title": "InvitationPreview",
+        "type": "object"
+      },
+      "LogoutResponse": {
+        "description": "Logout response \u2014 optionally includes an IdP logout URL for OIDC SLO.",
+        "properties": {
+          "idp_logout_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idp Logout Url"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message",
+          "idp_logout_url"
+        ],
+        "title": "LogoutResponse",
+        "type": "object"
+      },
+      "McpConsentDecision": {
+        "description": "The user's answer: deny, or approve one namespace with permissions.\n\nPermissions are validated like an API token's: capped by the user's role\nin that namespace (root/services/api_token_issue.py).",
+        "properties": {
+          "approve": {
+            "title": "Approve",
+            "type": "boolean"
+          },
+          "namespace_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Namespace Id"
+          },
+          "permissions": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Permissions",
+            "type": "object"
+          }
+        },
+        "required": [
+          "approve"
+        ],
+        "title": "McpConsentDecision",
+        "type": "object"
+      },
+      "McpConsentRedirect": {
+        "description": "Where the browser goes next: back to the MCP client.",
+        "properties": {
+          "redirect_url": {
+            "title": "Redirect Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "redirect_url"
+        ],
+        "title": "McpConsentRedirect",
+        "type": "object"
+      },
+      "McpConsentRequestOut": {
+        "description": "What the consent page needs about a pending MCP client login.",
+        "properties": {
+          "client_name": {
+            "title": "Client Name",
+            "type": "string"
+          },
+          "redirect_host": {
+            "title": "Redirect Host",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_name",
+          "redirect_host"
+        ],
+        "title": "McpConsentRequestOut",
+        "type": "object"
+      },
+      "MessageResponse": {
+        "description": "Generic message response.",
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "MessageResponse",
+        "type": "object"
+      },
+      "NamespaceRef": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "NamespaceRef",
+        "type": "object"
+      },
+      "NamespaceSettingsResponse": {
+        "description": "Namespace security settings and branding.",
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "has_logo": {
+            "default": false,
+            "title": "Has Logo",
+            "type": "boolean"
+          },
+          "logo_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Version"
+          },
+          "require_2fa": {
+            "title": "Require 2Fa",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "require_2fa",
+          "display_name",
+          "has_logo",
+          "logo_version"
+        ],
+        "title": "NamespaceSettingsResponse",
+        "type": "object"
+      },
+      "NamespaceSettingsUpdate": {
+        "description": "Namespace security settings update payload.",
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "require_2fa": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Require 2Fa"
+          }
+        },
+        "title": "NamespaceSettingsUpdate",
+        "type": "object"
+      },
+      "OAuthFinishRequest": {
+        "properties": {
+          "code": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "state": {
+            "maxLength": 256,
+            "minLength": 8,
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "state"
+        ],
+        "title": "OAuthFinishRequest",
+        "type": "object"
+      },
+      "OAuthLoginResponse": {
+        "description": "A social sign-in's result: a JWT, or a 2FA challenge.\n\nThe JWT is ``jwt``, not ``data``: the front's fetcher unwraps a top-level\n``data`` key, which would drop every other field.",
+        "properties": {
+          "exp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exp"
+          },
+          "jwt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jwt"
+          },
+          "partial_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partial Token"
+          },
+          "requires_2fa": {
+            "default": false,
+            "title": "Requires 2Fa",
+            "type": "boolean"
+          },
+          "requires_2fa_setup": {
+            "default": false,
+            "title": "Requires 2Fa Setup",
+            "type": "boolean"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "jwt",
+          "exp",
+          "requires_2fa",
+          "requires_2fa_setup",
+          "partial_token"
+        ],
+        "title": "OAuthLoginResponse",
+        "type": "object"
+      },
+      "OAuthProvider": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "provider_type": {
+            "title": "Provider Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "provider_type"
+        ],
+        "title": "OAuthProvider",
+        "type": "object"
+      },
+      "OAuthProvidersResponse": {
+        "description": "Social login providers configured on this deployment.",
+        "properties": {
+          "providers": {
+            "items": {
+              "$ref": "#/components/schemas/OAuthProvider"
+            },
+            "title": "Providers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "providers"
+        ],
+        "title": "OAuthProvidersResponse",
+        "type": "object"
+      },
+      "OAuthStartResponse": {
+        "description": "Send the browser to ``authorization_url``; keep ``state`` to check the callback.",
+        "properties": {
+          "authorization_url": {
+            "title": "Authorization Url",
+            "type": "string"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "authorization_url",
+          "state"
+        ],
+        "title": "OAuthStartResponse",
+        "type": "object"
+      },
+      "PageMeta": {
+        "description": "Pagination metadata for list endpoints.",
+        "properties": {
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "title": "Page Size",
+            "type": "integer"
+          },
+          "total_count": {
+            "title": "Total Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_count",
+          "page",
+          "page_size"
+        ],
+        "title": "PageMeta",
+        "type": "object"
+      },
+      "PaginatedResponse_InvitationListItem_": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/InvitationListItem"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "PaginatedResponse[InvitationListItem]",
+        "type": "object"
+      },
+      "PartialTokenResponse": {
+        "description": "2FA is required: a partial token to finish the challenge or set 2FA up.\n\nExactly one of ``requires_2fa`` / ``requires_2fa_setup`` is true.",
+        "properties": {
+          "partial_token": {
+            "title": "Partial Token",
+            "type": "string"
+          },
+          "requires_2fa": {
+            "default": false,
+            "title": "Requires 2Fa",
+            "type": "boolean"
+          },
+          "requires_2fa_setup": {
+            "default": false,
+            "title": "Requires 2Fa Setup",
+            "type": "boolean"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "partial_token",
+          "requires_2fa",
+          "requires_2fa_setup"
+        ],
+        "title": "PartialTokenResponse",
+        "type": "object"
+      },
+      "PasswordChangeResponse": {
+        "description": "Community applies the change at once and says so; cloud omits the flag.",
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "verification_required": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Required"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "PasswordChangeResponse",
+        "type": "object"
+      },
+      "PendingInvitation": {
+        "description": "An invitation addressed to the caller. ``token`` is what accepting it takes.",
+        "properties": {
+          "expires_at": {
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "invited_name": {
+            "title": "Invited Name",
+            "type": "string"
+          },
+          "namespace_name": {
+            "title": "Namespace Name",
+            "type": "string"
+          },
+          "roles": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          },
+          "used": {
+            "title": "Used",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "token",
+          "invited_name",
+          "namespace_name",
+          "expires_at",
+          "roles",
+          "used"
+        ],
+        "title": "PendingInvitation",
+        "type": "object"
+      },
+      "PendingInvitationsResponse": {
+        "description": "Pending invitations response.",
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PendingInvitation"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "PendingInvitationsResponse",
+        "type": "object"
+      },
+      "PreviewRequest": {
+        "properties": {
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "PreviewRequest",
+        "type": "object"
+      },
+      "PublicConfig": {
+        "properties": {
+          "billing_enabled": {
+            "title": "Billing Enabled",
+            "type": "boolean"
+          },
+          "edition": {
+            "title": "Edition",
+            "type": "string"
+          },
+          "has_logo": {
+            "default": false,
+            "title": "Has Logo",
+            "type": "boolean"
+          },
+          "instance_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance Name"
+          },
+          "jwt_expiration_minutes": {
+            "title": "Jwt Expiration Minutes",
+            "type": "integer"
+          },
+          "logo_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Version"
+          },
+          "registration_open": {
+            "title": "Registration Open",
+            "type": "boolean"
+          },
+          "token_refresh_buffer_minutes": {
+            "title": "Token Refresh Buffer Minutes",
+            "type": "integer"
+          },
+          "validation": {
+            "$ref": "#/components/schemas/ValidationConstraints"
+          }
+        },
+        "required": [
+          "jwt_expiration_minutes",
+          "token_refresh_buffer_minutes",
+          "billing_enabled",
+          "edition",
+          "registration_open",
+          "validation",
+          "instance_name",
+          "has_logo",
+          "logo_version"
+        ],
+        "title": "PublicConfig",
+        "type": "object"
+      },
+      "RegisterResponse": {
+        "description": "Account created; a code was emailed to confirm the address before sign-in.",
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "verification_required": {
+            "title": "Verification Required",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "message",
+          "verification_required"
+        ],
+        "title": "RegisterResponse",
+        "type": "object"
+      },
+      "ResetLinkResponse": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "reset_url": {
+            "title": "Reset Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reset_url",
+          "expires_at"
+        ],
+        "title": "ResetLinkResponse",
+        "type": "object"
+      },
+      "ResourceViewRequest": {
+        "description": "The view a user wants resources to open in, picked on their account page.",
+        "properties": {
+          "view": {
+            "enum": [
+              "form",
+              "visual"
+            ],
+            "title": "View",
+            "type": "string"
+          }
+        },
+        "required": [
+          "view"
+        ],
+        "title": "ResourceViewRequest",
+        "type": "object"
+      },
+      "RunNotificationRequest": {
+        "description": "Which outcomes of runs the user started they want an email for (empty: none).",
+        "properties": {
+          "run_outcomes": {
+            "items": {
+              "enum": [
+                "failed",
+                "succeeded",
+                "cancelled"
+              ],
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Run Outcomes",
+            "type": "array"
+          }
+        },
+        "title": "RunNotificationRequest",
+        "type": "object"
+      },
+      "ServiceCheck": {
+        "properties": {
+          "status": {
+            "enum": [
+              "up",
+              "down"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "ServiceCheck",
+        "type": "object"
+      },
+      "TableColumnsRequest": {
+        "description": "Columns a user wants displayed for one resource table.",
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Columns",
+            "type": "array"
+          }
+        },
+        "required": [
+          "columns"
+        ],
+        "title": "TableColumnsRequest",
+        "type": "object"
+      },
+      "TokenNamespacesResponse": {
+        "description": "Namespaces a token can be scoped to (the caller's own).",
+        "properties": {
+          "namespaces": {
+            "items": {
+              "$ref": "#/components/schemas/NamespaceRef"
+            },
+            "title": "Namespaces",
+            "type": "array"
+          }
+        },
+        "required": [
+          "namespaces"
+        ],
+        "title": "TokenNamespacesResponse",
+        "type": "object"
+      },
+      "TokenPermissionsResponse": {
+        "description": "Resource actions the caller may delegate to a token in one namespace.",
+        "properties": {
+          "permissions": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Permissions",
+            "type": "object"
+          }
+        },
+        "required": [
+          "permissions"
+        ],
+        "title": "TokenPermissionsResponse",
+        "type": "object"
+      },
+      "TokenRefreshResponse": {
+        "description": "Token refresh response schema.",
+        "properties": {
+          "data": {
+            "title": "Data",
+            "type": "string"
+          },
+          "exp": {
+            "title": "Exp",
+            "type": "integer"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "username",
+          "exp"
+        ],
+        "title": "TokenRefreshResponse",
+        "type": "object"
+      },
+      "TokenResponse": {
+        "description": "Token response schema.",
+        "properties": {
+          "data": {
+            "title": "Data",
+            "type": "string"
+          },
+          "exp": {
+            "title": "Exp",
+            "type": "integer"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "username",
+          "exp"
+        ],
+        "title": "TokenResponse",
+        "type": "object"
+      },
+      "TwoFactorDisableResponse": {
+        "description": "Every older session ends; a signed-in session gets its replacement token here.",
+        "properties": {
+          "exp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exp"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          }
+        },
+        "required": [
+          "message",
+          "token",
+          "username",
+          "exp"
+        ],
+        "title": "TwoFactorDisableResponse",
+        "type": "object"
+      },
+      "TwoFactorEnableResponse": {
+        "properties": {
+          "backup_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Backup Codes",
+            "type": "array"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message",
+          "backup_codes"
+        ],
+        "title": "TwoFactorEnableResponse",
+        "type": "object"
+      },
+      "TwoFactorSetupResponse": {
+        "properties": {
+          "qr_data_url": {
+            "title": "Qr Data Url",
+            "type": "string"
+          },
+          "secret": {
+            "title": "Secret",
+            "type": "string"
+          }
+        },
+        "required": [
+          "qr_data_url",
+          "secret"
+        ],
+        "title": "TwoFactorSetupResponse",
+        "type": "object"
+      },
+      "TwoFactorStatusResponse": {
+        "properties": {
+          "backup_codes_remaining": {
+            "title": "Backup Codes Remaining",
+            "type": "integer"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled",
+          "backup_codes_remaining"
+        ],
+        "title": "TwoFactorStatusResponse",
+        "type": "object"
+      },
+      "UserDetailResponse": {
+        "description": "Single user detail response.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UserResponse"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "UserDetailResponse",
+        "type": "object"
+      },
+      "UserNamespacesResponse": {
+        "description": "User's namespace names response.",
+        "properties": {
+          "data": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "UserNamespacesResponse",
+        "type": "object"
+      },
+      "UserResponse": {
+        "description": "User data response.",
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "has_local_password": {
+            "default": true,
+            "title": "Has Local Password",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "namespaces": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Namespaces",
+            "type": "array"
+          },
+          "ui_preferences": {
+            "additionalProperties": true,
+            "title": "Ui Preferences",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "namespaces",
+          "has_local_password",
+          "ui_preferences"
+        ],
+        "title": "UserResponse",
+        "type": "object"
+      },
+      "ValidationConstraints": {
+        "properties": {
+          "email_max_length": {
+            "title": "Email Max Length",
+            "type": "integer"
+          },
+          "name_max_length": {
+            "title": "Name Max Length",
+            "type": "integer"
+          },
+          "name_min_length": {
+            "title": "Name Min Length",
+            "type": "integer"
+          },
+          "password_max_length": {
+            "title": "Password Max Length",
+            "type": "integer"
+          },
+          "password_min_length": {
+            "title": "Password Min Length",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "password_min_length",
+          "password_max_length",
+          "name_min_length",
+          "name_max_length",
+          "email_max_length"
+        ],
+        "title": "ValidationConstraints",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "VerifyTwoFactorResponse": {
+        "description": "Full JWT response after successful 2FA verification.",
+        "properties": {
+          "data": {
+            "title": "Data",
+            "type": "string"
+          },
+          "exp": {
+            "title": "Exp",
+            "type": "integer"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "username",
+          "exp"
+        ],
+        "title": "VerifyTwoFactorResponse",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Control-plane API for authentication, users, and namespace management",
+    "title": "Tauto Root API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/csrf-token": {
+      "get": {
+        "description": "Return a fresh CSRF token for SPA clients.\n\nThe token should be included in the X-CSRFToken header for all\nmutating requests (POST, PUT, PATCH, DELETE).",
+        "operationId": "get_csrf_token_api_csrf_token_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsrfTokenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Csrf Token",
+        "tags": [
+          "csrf"
+        ]
+      }
+    },
+    "/api/v1/auth/2fa/verify": {
+      "post": {
+        "description": "Exchange a partial 2FA token + TOTP code for a full JWT.\n\nThe ``Authorization: Bearer <partial_token>`` header must carry the\nshort-lived token issued by the login/OTP/OAuth flow when 2FA is required.",
+        "operationId": "verify_two_factor_api_v1_auth_2fa_verify_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_verify_two_factor_api_v1_auth_2fa_verify_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyTwoFactorResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Verify Two Factor",
+        "tags": [
+          "two-factor"
+        ]
+      }
+    },
+    "/api/v1/auth/identify": {
+      "post": {
+        "description": "Identify available authentication methods for an email address.\n\nReturns whether the account exists and which login methods are available.\nUses constant-time behaviour to avoid email enumeration via timing attacks.",
+        "operationId": "identify_email_api_v1_auth_identify_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_identify_email_api_v1_auth_identify_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentifyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Identify Email",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "description": "Login with email and password, returns JWT token.",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_login_api_v1_auth_login_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TokenResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PartialTokenResponse"
+                    }
+                  ],
+                  "title": "Response Login Api V1 Auth Login Post"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Login",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "description": "Logout endpoint. Clears session, blacklists the current JWT, and cleans up SSO tokens.\n\nWhen the user logged in via SSO, returns ``idp_logout_url`` so the frontend\ncan redirect to the IdP's ``end_session_endpoint`` for full Single Log-Out (SLO).",
+        "operationId": "logout_api_v1_auth_logout_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Logout",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/oauth/providers": {
+      "get": {
+        "description": "The social login providers to show on the login page (public, no auth).",
+        "operationId": "list_oauth_providers_api_v1_auth_oauth_providers_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthProvidersResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Oauth Providers",
+        "tags": [
+          "oauth"
+        ]
+      }
+    },
+    "/api/v1/auth/oauth/{provider}/finish": {
+      "post": {
+        "description": "Exchange the callback's code, find or create the user, sign them in.\n\nAlso opens the server-side session (``user_id``) that token refresh and\nlogout rely on, tenant SSO sessions included; the front forwards its cookie.",
+        "operationId": "finish_api_v1_auth_oauth__provider__finish_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "title": "Provider",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OAuthFinishRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthLoginResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Finish",
+        "tags": [
+          "oauth"
+        ]
+      }
+    },
+    "/api/v1/auth/oauth/{provider}/start": {
+      "post": {
+        "operationId": "start_api_v1_auth_oauth__provider__start_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "title": "Provider",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStartResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start",
+        "tags": [
+          "oauth"
+        ]
+      }
+    },
+    "/api/v1/auth/password-reset": {
+      "post": {
+        "operationId": "reset_password_api_v1_auth_password_reset_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_reset_password_api_v1_auth_password_reset_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reset Password",
+        "tags": [
+          "password-reset"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "description": "Refresh JWT token.\n\nIssues a new JWT with a fresh expiration if the current token is still valid.\nThe user must have an active server-side session (Redis).\nThis implements a sliding session: as long as the user is active\nwithin the token lifetime, their session extends indefinitely.\n\nFor SSO users, the OIDC refresh token is validated against the IdP\nbefore issuing a new Tauto JWT. If the OIDC refresh fails (token\nrevoked, expired, or missing), a 401 is returned and the user must\nre-authenticate via SSO. On success, the SSO verification TTL is\nextended and roles are re-synced if role mapping is enabled.",
+        "operationId": "refresh_token_api_v1_auth_refresh_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenRefreshResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Refresh Token",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "description": "Register a new user account.\nPassword is optional \u2014 if omitted the account is passwordless and the user\ncan sign in via OIDC or OTP only.\n`terms_version` is the Terms version the user accepted on the sign-up form;\nstored with the acceptance time as proof of consent.",
+        "operationId": "register_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_register_api_v1_auth_register_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/RegisterResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TokenResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PartialTokenResponse"
+                    }
+                  ],
+                  "title": "Response Register Api V1 Auth Register Post"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/config": {
+      "get": {
+        "description": "Return non-sensitive server-side configuration values.\n\nRequires the internal shared secret (``X-Internal-Secret``) \u2014 this is a\nservice-to-service endpoint for the frontend server, not a public route.",
+        "operationId": "get_config_api_v1_config_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Secret",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicConfig"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Config",
+        "tags": [
+          "config"
+        ]
+      }
+    },
+    "/api/v1/instance/logo": {
+      "get": {
+        "description": "Community only: the built-in namespace's logo, public (login page).",
+        "operationId": "get_instance_logo_api_v1_instance_logo_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Instance Logo",
+        "tags": [
+          "namespaces"
+        ]
+      }
+    },
+    "/api/v1/invitations": {
+      "post": {
+        "description": "Create an invitation to a namespace.",
+        "operationId": "create_invitation_api_v1_invitations_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_invitation_api_v1_invitations_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationCreatedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Invitation",
+        "tags": [
+          "invitations"
+        ]
+      }
+    },
+    "/api/v1/invitations/accept": {
+      "post": {
+        "description": "Accept an invitation to join a namespace.",
+        "operationId": "accept_invitation_api_v1_invitations_accept_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_accept_invitation_api_v1_invitations_accept_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationAcceptedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Accept Invitation",
+        "tags": [
+          "invitations"
+        ]
+      }
+    },
+    "/api/v1/invitations/bulk": {
+      "delete": {
+        "description": "Bulk-remove invitations by id (pending or already-accepted).\n\nMirrors `cancel_invitation`'s per-item authorization; partial failures are\nreported per id rather than aborting the whole batch.",
+        "operationId": "bulk_cancel_invitations_api_v1_invitations_bulk_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkDeleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkDeleteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Bulk Cancel Invitations",
+        "tags": [
+          "invitations"
+        ]
+      }
+    },
+    "/api/v1/invitations/pending": {
+      "get": {
+        "description": "Get pending invitations for the current user.",
+        "operationId": "get_pending_invitations_api_v1_invitations_pending_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingInvitationsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Pending Invitations",
+        "tags": [
+          "invitations"
+        ]
+      }
+    },
+    "/api/v1/invitations/preview": {
+      "post": {
+        "description": "Public. Unknown, used and expired tokens all answer the same 404.\n\nPOST body, not a path: request paths are logged and traced, the token is a credential.",
+        "operationId": "preview_invitation_api_v1_invitations_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Invitation",
+        "tags": [
+          "invitations"
+        ]
+      }
+    },
+    "/api/v1/invitations/{invitation_id}": {
+      "delete": {
+        "description": "Remove an invitation (pending or already-accepted) for a namespace.",
+        "operationId": "cancel_invitation_api_v1_invitations__invitation_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "invitation_id",
+            "required": true,
+            "schema": {
+              "title": "Invitation Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cancel Invitation",
+        "tags": [
+          "invitations"
+        ]
+      }
+    },
+    "/api/v1/invitations/{namespace_name}": {
+      "get": {
+        "description": "Get all invitations for a namespace, paginated/searched/sorted like other list endpoints.",
+        "operationId": "get_namespace_invitations_api_v1_invitations__namespace_name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "namespace_name",
+            "required": true,
+            "schema": {
+              "title": "Namespace Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Page Size",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort_by",
+            "required": false,
+            "schema": {
+              "default": "createdAt",
+              "title": "Sort By",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "pattern": "^(asc|desc)$",
+              "title": "Order",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResponse_InvitationListItem_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Namespace Invitations",
+        "tags": [
+          "invitations"
+        ]
+      }
+    },
+    "/api/v1/namespaces": {
+      "get": {
+        "description": "Get namespaces for current user with caching.",
+        "operationId": "get_user_namespaces_api_v1_namespaces_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserNamespacesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get User Namespaces",
+        "tags": [
+          "namespaces"
+        ]
+      }
+    },
+    "/api/v1/namespaces/{name}/logo": {
+      "delete": {
+        "description": "Remove the workspace logo.",
+        "operationId": "delete_namespace_logo_api_v1_namespaces__name__logo_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamespaceSettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Namespace Logo",
+        "tags": [
+          "namespaces"
+        ]
+      },
+      "get": {
+        "description": "The workspace logo. Members only.",
+        "operationId": "get_namespace_logo_api_v1_namespaces__name__logo_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Namespace Logo",
+        "tags": [
+          "namespaces"
+        ]
+      },
+      "put": {
+        "description": "Upload the workspace logo: PNG or JPEG, up to 512 KB and 1024x1024.",
+        "operationId": "put_namespace_logo_api_v1_namespaces__name__logo_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_put_namespace_logo_api_v1_namespaces__name__logo_put"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamespaceSettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Namespace Logo",
+        "tags": [
+          "namespaces"
+        ]
+      }
+    },
+    "/api/v1/namespaces/{name}/settings": {
+      "get": {
+        "description": "Return security settings for a namespace.  Requires namespace membership.\n\n.. deprecated::\n    Use ``GET /api/v1/security?namespace=<name>`` on the Tenant API for\n    permission-aware access.  This route remains available for root-admin\n    tooling where a tenant JWT is not available.",
+        "operationId": "get_namespace_settings_api_v1_namespaces__name__settings_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamespaceSettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Namespace Settings",
+        "tags": [
+          "namespaces"
+        ]
+      },
+      "patch": {
+        "description": "Update security settings for a namespace.  Requires ``security:w`` or namespace admin.\n\n.. deprecated::\n    Use ``PATCH /api/v1/security?namespace=<name>`` on the Tenant API.\n    That endpoint enforces the ``security`` IAM permission automatically.\n    This root-level route remains available for backward compatibility.",
+        "operationId": "update_namespace_settings_api_v1_namespaces__name__settings_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NamespaceSettingsUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamespaceSettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Namespace Settings",
+        "tags": [
+          "namespaces"
+        ]
+      }
+    },
+    "/api/v1/oauth/mcp/requests/{request_id}": {
+      "get": {
+        "description": "Describe a pending MCP client login.\n\nThe page picks the namespace and permissions with the API token pickers\n(``/api/v1/tokens/namespaces`` and ``/api/v1/tokens/permissions``).",
+        "operationId": "get_consent_request_api_v1_oauth_mcp_requests__request_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpConsentRequestOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Consent Request",
+        "tags": [
+          "mcp-oauth"
+        ]
+      },
+      "post": {
+        "description": "Approve (one namespace + permissions) or deny a pending MCP login.\n\nPermissions are capped by the user's role there, like an API token, and\nchecked again against their current role on every call.",
+        "operationId": "decide_consent_request_api_v1_oauth_mcp_requests__request_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpConsentDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpConsentRedirect"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Decide Consent Request",
+        "tags": [
+          "mcp-oauth"
+        ]
+      }
+    },
+    "/api/v1/tokens": {
+      "get": {
+        "description": "List all API tokens for the current user.\nTokens are sorted by creation date (newest first).",
+        "operationId": "list_tokens_api_v1_tokens_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Page Size",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APITokenListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Tokens",
+        "tags": [
+          "api-tokens"
+        ]
+      },
+      "post": {
+        "description": "Create a new API token for the current user.\n\nThe token is only returned once at creation time.\nUsers must save it immediately as it cannot be retrieved later.\n\nPermissions are required and determine which resources and actions the token can perform.\nFormat: {\"projects\": [\"read\", \"write\"], \"hosts\": [\"read\"]}",
+        "operationId": "create_token_api_v1_tokens_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_token_api_v1_tokens_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APITokenCreateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Token",
+        "tags": [
+          "api-tokens"
+        ]
+      }
+    },
+    "/api/v1/tokens/namespaces": {
+      "get": {
+        "description": "Get list of namespaces the user belongs to.\nUsed for selecting which namespace the token will be scoped to.",
+        "operationId": "get_user_namespaces_api_v1_tokens_namespaces_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenNamespacesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get User Namespaces",
+        "tags": [
+          "api-tokens",
+          "api-tokens"
+        ]
+      }
+    },
+    "/api/v1/tokens/permissions": {
+      "get": {
+        "description": "Get available permissions for API tokens based on user's roles.\n\nReturns the exact resource actions the user can delegate in the selected\nnamespace.",
+        "operationId": "get_permissions_api_v1_tokens_permissions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "namespace_id",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "title": "Namespace Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPermissionsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Permissions",
+        "tags": [
+          "api-tokens",
+          "api-tokens"
+        ]
+      }
+    },
+    "/api/v1/tokens/{token_id}": {
+      "delete": {
+        "description": "Revoke/delete an API token.\nThe token becomes immediately unusable.",
+        "operationId": "revoke_token_api_v1_tokens__token_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "schema": {
+              "title": "Token Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Revoke Token",
+        "tags": [
+          "api-tokens"
+        ]
+      },
+      "get": {
+        "description": "Get details of a specific API token.",
+        "operationId": "get_token_api_v1_tokens__token_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "schema": {
+              "title": "Token Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APITokenDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Token",
+        "tags": [
+          "api-tokens"
+        ]
+      },
+      "put": {
+        "description": "Update an API token.\nCan update name, description, permissions, and active status.\nCannot update the token value itself (for security).\nPermissions format: {\"projects\": [\"read\", \"write\"], \"hosts\": [\"read\"]}",
+        "operationId": "update_token_api_v1_tokens__token_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "schema": {
+              "title": "Token Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_update_token_api_v1_tokens__token_id__put"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Token",
+        "tags": [
+          "api-tokens"
+        ]
+      }
+    },
+    "/api/v1/users/me": {
+      "delete": {
+        "description": "Delete the authenticated user's account.\n\nCascade behaviour:\n- Removes the NamespaceUser record (and its role associations via\n  namespace_users_roles) from every tenant database the user belongs to.\n- Deletes pending invitations addressed to this user.\n- Removes user \u2194 namespace associations (user_namespaces).\n- Deletes the User row from the root database.\n- Clears the server-side session.\n\nResources created by the user (credentials, projects, etc.) are intentionally\nkept intact so other namespace members are not affected.",
+        "operationId": "delete_own_account_api_v1_users_me_delete",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_delete_own_account_api_v1_users_me_delete"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Own Account",
+        "tags": [
+          "users"
+        ]
+      },
+      "get": {
+        "description": "Get current authenticated user.",
+        "operationId": "get_current_user_info_api_v1_users_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Current User Info",
+        "tags": [
+          "users"
+        ]
+      },
+      "patch": {
+        "description": "Update the authenticated user's mutable profile fields.",
+        "operationId": "update_current_user_profile_api_v1_users_me_patch",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_update_current_user_profile_api_v1_users_me_patch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Current User Profile",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/users/me/2fa/backup-codes/regenerate": {
+      "post": {
+        "description": "Regenerate backup codes.  Requires a valid TOTP code.\nReturns the new plaintext codes \u2014 shown exactly once.",
+        "operationId": "regenerate_backup_codes_api_v1_users_me_2fa_backup_codes_regenerate_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_regenerate_backup_codes_api_v1_users_me_2fa_backup_codes_regenerate_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TwoFactorEnableResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Regenerate Backup Codes",
+        "tags": [
+          "two-factor"
+        ]
+      }
+    },
+    "/api/v1/users/me/2fa/disable": {
+      "post": {
+        "description": "Disable 2FA.  Requires a valid TOTP code or backup code to confirm intent.",
+        "operationId": "disable_two_factor_api_v1_users_me_2fa_disable_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_disable_two_factor_api_v1_users_me_2fa_disable_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TwoFactorDisableResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Disable Two Factor",
+        "tags": [
+          "two-factor"
+        ]
+      }
+    },
+    "/api/v1/users/me/2fa/enable": {
+      "post": {
+        "description": "Confirm the first TOTP code to activate 2FA.\n\nReturns the plaintext backup codes \u2014 shown exactly once.\nThe user must save them before leaving this screen.",
+        "operationId": "enable_two_factor_api_v1_users_me_2fa_enable_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_enable_two_factor_api_v1_users_me_2fa_enable_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TwoFactorEnableResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Enable Two Factor",
+        "tags": [
+          "two-factor"
+        ]
+      }
+    },
+    "/api/v1/users/me/2fa/setup": {
+      "post": {
+        "description": "Generate a new TOTP secret and return a QR data URL.\n\nThe secret is stored immediately but ``enabled=False`` until the first\nTOTP code is confirmed via ``/enable``.  Calling setup again replaces\nany existing unconfirmed secret.",
+        "operationId": "setup_two_factor_api_v1_users_me_2fa_setup_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TwoFactorSetupResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Setup Two Factor",
+        "tags": [
+          "two-factor"
+        ]
+      }
+    },
+    "/api/v1/users/me/2fa/status": {
+      "get": {
+        "description": "Return whether 2FA is enabled and how many backup codes remain.",
+        "operationId": "get_two_factor_status_api_v1_users_me_2fa_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TwoFactorStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Two Factor Status",
+        "tags": [
+          "two-factor"
+        ]
+      }
+    },
+    "/api/v1/users/me/change-email": {
+      "post": {
+        "description": "Step 1: Validate the new email is available and send an OTP to the *new*\naddress to confirm ownership.",
+        "operationId": "request_email_change_api_v1_users_me_change_email_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_request_email_change_api_v1_users_me_change_email_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Request Email Change",
+        "tags": [
+          "account"
+        ]
+      }
+    },
+    "/api/v1/users/me/change-email/verify": {
+      "post": {
+        "description": "Step 2: Verify the OTP sent to the new email address, apply the change,\nand send a notification to the old address.",
+        "operationId": "verify_email_change_api_v1_users_me_change_email_verify_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_verify_email_change_api_v1_users_me_change_email_verify_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Verify Email Change",
+        "tags": [
+          "account"
+        ]
+      }
+    },
+    "/api/v1/users/me/change-password": {
+      "post": {
+        "description": "Step 1: Validate current password and new password strength, then send an\nOTP to the user's current email address for confirmation.\nOnly available for users who have a local password (has_local_password=True).\nOAuth users should use the /set-password endpoint instead.",
+        "operationId": "request_password_change_api_v1_users_me_change_password_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_request_password_change_api_v1_users_me_change_password_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswordChangeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Request Password Change",
+        "tags": [
+          "account"
+        ]
+      }
+    },
+    "/api/v1/users/me/change-password/verify": {
+      "post": {
+        "description": "Step 2: Verify the OTP and apply the new password.",
+        "operationId": "verify_password_change_api_v1_users_me_change_password_verify_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_verify_password_change_api_v1_users_me_change_password_verify_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Verify Password Change",
+        "tags": [
+          "account"
+        ]
+      }
+    },
+    "/api/v1/users/me/preferences/accent": {
+      "put": {
+        "description": "Persist the user's accent colour theme (customer app, Appearance).",
+        "operationId": "set_accent_preference_api_v1_users_me_preferences_accent_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Accent Preference",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/users/me/preferences/notifications": {
+      "put": {
+        "description": "Which outcomes of the runs this user starts get emailed to them.",
+        "operationId": "set_notification_preference_api_v1_users_me_preferences_notifications_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunNotificationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Notification Preference",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/users/me/preferences/resource-view": {
+      "put": {
+        "description": "Persist the view resources open in: form or visual (customer app, account).",
+        "operationId": "set_resource_view_preference_api_v1_users_me_preferences_resource_view_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResourceViewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Resource View Preference",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/users/me/preferences/table-columns/{entity_group}": {
+      "put": {
+        "description": "Persist which table columns the user wants displayed for one resource.",
+        "operationId": "set_table_columns_preference_api_v1_users_me_preferences_table_columns__entity_group__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "entity_group",
+            "required": true,
+            "schema": {
+              "title": "Entity Group",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TableColumnsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Table Columns Preference",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/users/{user_id}/password-reset-link": {
+      "post": {
+        "operationId": "create_reset_link_api_v1_users__user_id__password_reset_link_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetLinkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Reset Link",
+        "tags": [
+          "password-reset"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Health check endpoint for load balancers and monitoring.\n\nReturns:\n    200: All services healthy\n    503: One or more services degraded",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health Check",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/internal/v1/community/users/{user_id}": {
+      "delete": {
+        "description": "Same cleanup as self-deletion. 404 ``user_not_found``; 409 ``last_admin``.\n\n``actor_id`` is the member who asked for the removal: trusted because only the\ntenant API holds the internal secret. It is audited with the deletion.",
+        "operationId": "delete_member_account_internal_v1_community_users__user_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "actor_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Actor Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Secret",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Member Account",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
+    "/live": {
+      "get": {
+        "description": "Liveness check endpoint for Kubernetes.\n\nReturns:\n    200: Application is alive",
+        "operationId": "liveness_check_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness Check",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/ready": {
+      "get": {
+        "description": "Readiness check endpoint for Kubernetes.\n\nReturns:\n    200: Application ready to serve traffic\n    503: Application not ready",
+        "operationId": "readiness_check_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Readiness Check",
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  }
+}

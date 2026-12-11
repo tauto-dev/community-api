@@ -1,0 +1,25 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, button, small %}
+
+{% block title %}You have a seat in {{ namespace }}{% endblock %}
+{% block preheader %}Your organisation added you to {{ namespace }} on {{ app_name }}.{% endblock %}
+
+{% block content %}
+{{ heading("You have a seat in " ~ namespace) }}
+<p>
+  Your organisation's identity provider gave this address a seat in the
+  <strong class="t-h" style="color:#09090b;">{{ namespace }}</strong> workspace on {{ app_name }}.
+</p>
+
+{{ button(open_url, "Open " ~ namespace) }}
+
+<p>
+  Sign in to {{ app_name }} with this email address (create an account with it if you don't have one),
+  then sign in to your organisation's identity provider when asked. That is what gives you access:
+  the seat alone does not.
+</p>
+
+{% call small() %}Didn't expect this? You can ignore it; nothing happens unless you sign in.{% endcall %}
+{% endblock %}
+
+{% block reason %}You're receiving this because your organisation's identity provider assigned this address a {{ app_name }} seat.{% endblock %}

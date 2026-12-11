@@ -1,0 +1,17 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, panel, button %}
+
+{% block title %}Could not start: {{ name }}{% endblock %}
+{% block preheader %}The {{ kind }} {{ name }} could not start in {{ namespace }}.{% endblock %}
+
+{% block content %}
+{{ heading("A run could not start") }}
+<p>
+  The {{ kind }} <strong class="t-h" style="color:#09090b;">{{ name }}</strong> in {{ namespace }}
+  could not start its run, so nothing ran.
+</p>
+{{ panel("Reason", message) }}
+{{ button(url, "Open it") }}
+{% endblock %}
+
+{% block reason %}You're receiving this because the notification "{{ target }}" in {{ namespace }} on {{ app_name }} lists your address.{% endblock %}

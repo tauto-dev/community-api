@@ -1,0 +1,18 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, code_block, note %}
+
+{% block title %}Confirm your new {{ app_name }} email address{% endblock %}
+{% block preheader %}Your confirmation code expires in {{ ttl_minutes }} minutes.{% endblock %}
+
+{% block content %}
+{{ heading("Confirm your new email address") }}
+<p>Someone (hopefully you) asked to move a {{ app_name }} account to <strong class="t-h" style="color:#09090b;">this address</strong>. Enter this code to confirm the change.</p>
+
+{{ code_block(code, ttl_minutes) }}
+
+{% call note("Didn't request this?") %}
+You can safely ignore this email. Nothing changes until the code is entered.
+{% endcall %}
+{% endblock %}
+
+{% block reason %}You're receiving this because this address was entered as the new email of a {{ app_name }} account.{% endblock %}

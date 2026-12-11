@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import heading, panel, note %}
+
+{% block title %}Your {{ app_name }} email address has been updated{% endblock %}
+{% block preheader %}Future {{ app_name }} emails will go to your new address.{% endblock %}
+
+{% block content %}
+{{ heading("Email address updated") }}
+<p>The email address on your {{ app_name }} account has been changed.</p>
+
+{{ panel("New email address", new_email) }}
+
+<p>Future emails from {{ app_name }}, including sign-in codes and notifications, will go to the new address.</p>
+
+{% call note("Didn't make this change?") %}
+Contact support immediately: your account may be compromised.
+{% endcall %}
+{% endblock %}
+
+{% block reason %}You're receiving this because this was the email address on your {{ app_name }} account.{% endblock %}

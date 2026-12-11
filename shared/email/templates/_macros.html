@@ -1,0 +1,62 @@
+{#-
+  Email components, inline-styled for Gmail and Outlook. The t-* classes are
+  the dark-mode hooks defined in _base.html.
+-#}
+{% set MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" %}
+
+{% macro heading(text) -%}
+<h1 class="t-h" style="margin:0 0 12px; font-size:22px; line-height:30px; font-weight:600; letter-spacing:-0.2px; color:#09090b;">{{ text }}</h1>
+{%- endmacro %}
+
+{% macro code_block(code, ttl_minutes) -%}
+{#- One text node, so copying gives the bare code; letter-spacing adds no characters. #}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 8px;">
+  <tr>
+    <td class="t-panel" bgcolor="#f4f4f5" style="background-color:#f4f4f5; border:1px solid #e4e4e7; border-radius:8px; padding:20px 24px;">
+      <span class="t-code t-h" style="font-family:{{ MONO }}; font-size:32px; line-height:40px; font-weight:600; letter-spacing:6px; color:#09090b; -webkit-user-select:all; user-select:all;">{{ code }}</span>
+    </td>
+  </tr>
+</table>
+<p class="t-muted" style="margin:0 0 24px; font-size:13px; line-height:20px; color:#6b6b74;">Expires in {{ ttl_minutes }} minutes.</p>
+{%- endmacro %}
+
+{% macro panel(label, value) -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px;">
+  <tr>
+    <td class="t-panel" bgcolor="#f4f4f5" style="background-color:#f4f4f5; border:1px solid #e4e4e7; border-radius:8px; padding:16px 20px;">
+      <p class="t-sec" style="margin:0 0 4px; font-size:13px; line-height:20px; color:#52525b;">{{ label }}</p>
+      <p class="t-h" style="margin:0; font-size:16px; line-height:24px; font-weight:600; color:#09090b; word-break:break-word;">{{ value }}</p>
+    </td>
+  </tr>
+</table>
+{%- endmacro %}
+
+{% macro button(href, label) -%}
+{#- Padding-based button: Outlook paints the cell, every other client the link. #}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px;">
+  <tr>
+    <td class="t-btn" bgcolor="#1d4ed8" style="background-color:#1d4ed8; border-radius:8px;">
+      <a class="t-btn" href="{{ href }}" style="display:inline-block; padding:11px 20px; border:1px solid #1d4ed8; border-radius:8px; background-color:#1d4ed8; color:#ffffff; font-size:14px; line-height:20px; font-weight:600; text-decoration:none;">{{ label }}</a>
+    </td>
+  </tr>
+</table>
+{%- endmacro %}
+
+{% macro small() -%}
+<p class="t-muted" style="margin:0 0 16px; font-size:13px; line-height:20px; color:#6b6b74;">{{ caller() }}</p>
+{%- endmacro %}
+
+{% macro link(href, text=None) -%}
+<a class="t-link" href="{{ href }}" style="color:#1d4ed8; text-decoration:underline; word-break:break-all;">{{ text or href }}</a>
+{%- endmacro %}
+
+{% macro note(lead) -%}
+{#- Closing security/next-step note: a divider, not a coloured box. #}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0;">
+  <tr>
+    <td class="t-rule t-sec" style="border-top:1px solid #e4e4e7; padding-top:20px; font-size:13px; line-height:20px; color:#52525b;">
+      <strong class="t-h" style="color:#09090b; font-weight:600;">{{ lead }}</strong> {{ caller() }}
+    </td>
+  </tr>
+</table>
+{%- endmacro %}
