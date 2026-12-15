@@ -33,7 +33,7 @@ copy, if you build and push them yourself).
 | `community-ansible:<major>` | Playbook runner image (`13` by default), started in the cluster |
 
 `TAUTO_VERSION` is required and is the one release of the API images and the web app (for
-example `0.1.0`); the runner has its own tag. Each release publishes `X.Y.Z`, `X.Y`, `X` and
+example `0.2.0`); the runner has its own tag. Each release publishes `X.Y.Z`, `X.Y`, `X` and
 `latest`. Pin the full `X.Y.Z`: database migrations only go forward, so upgrade deliberately
 (section 10).
 
